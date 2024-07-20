@@ -3,12 +3,12 @@
 #include "Indicator.h"
 
 void Indicator::begin() { // 
-    this->led.Begin();
-    this->led.Show();    
+    // this->led.Begin();
+    // this->led.Show();    
 }
 
 void Indicator::update() { // TODO Using 16 LEDs triggers Exception 28 (Access to invalid address)
-    // Do nothing if the state has not changed. Otherwise update the last state
+ /*    // Do nothing if the state has not changed. Otherwise update the last state
     if (this->lastInidcatorState == Core::currentState) {
         return;
     }
@@ -63,5 +63,5 @@ void Indicator::update() { // TODO Using 16 LEDs triggers Exception 28 (Access t
     for(uint16_t i = 0; i < Core::numberOfLEDs; i++) {
         led.SetPixelColor(i, color);
     }
-    this->led.Show();
+    this->led.Show(); */
 }

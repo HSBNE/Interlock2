@@ -43,12 +43,12 @@ inline const char* hostAddress = HOST_ADDRESS;
 
 // Device
 inline const char* deviceName = DEVICE_NAME;
-inline const uint8_t relayPin = 12;
-inline const uint8_t onboardLEDPin = 13;
-inline const uint8_t indicatorLEDPin = 14;
+inline const uint8_t relayPin = 14;
+inline const uint8_t onboardLEDPin = 13; 
+// inline const uint8_t indicatorLEDPin = 14;
 
 // Door settings
-inline const uint8_t openTime = 15; // Time (s) to keep the door unlocked when a swipe occurs
+inline const uint8_t openTime = 5; // Time (s) to keep the door unlocked when a swipe occurs
 
 // LEDs
 inline const uint8_t numberOfLEDs = N_LEDS;
