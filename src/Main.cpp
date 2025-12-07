@@ -2,10 +2,10 @@
 
 #include "CardAuthoriser.h"
 #include "Core.h"
-#include "Secrets.h"
 #include "ExternalCommunicator.h"
 #include "Indicator.h"
 #include "RFIDReader.h"
+#include "Secrets.h"
 
 // Objects
 RFIDReader rfidReader;
@@ -63,7 +63,8 @@ void setup() {
 
     // Onboard LED
     pinMode(Core::onboardLEDPin, OUTPUT);
-    digitalWrite(Core::onboardLEDPin, LOW);  //Turn on onboard LED to show we're alive
+    digitalWrite(Core::onboardLEDPin,
+                 LOW);  //Turn on onboard LED to show we're alive
 
     // Indicator
     indicator.update();
@@ -79,12 +80,8 @@ void setup() {
     ArduinoOTA.setPort(8266);
     ArduinoOTA.setHostname(Core::deviceName);
     ArduinoOTA.setPassword(Core::otaPassword);
-    ArduinoOTA.onStart([]() {
-        log("Start");
-    });
-    ArduinoOTA.onEnd([]() {
-        log("\nEnd");
-    });
+    ArduinoOTA.onStart([]() { log("Start"); });
+    ArduinoOTA.onEnd([]() { log("\nEnd"); });
     ArduinoOTA.onProgress([](unsigned int progress, unsigned int total) {
         Serial.printf("Progress: %u%%\r", (progress / (total / 100)));
     });
@@ -128,7 +125,7 @@ inline void idleAction(unsigned long lastTimeStateChanged) {
 
 // Exit Idle
 // * Read the RFID card
-// 
+//
 // * On a successful read we will go into ACCESS_PULSE for a door or ACCESS_GRANTED for an
 //   interlock.
 // * On a bad read we go into ACCESS_DENIED
@@ -187,7 +184,6 @@ inline void exitAccessGrantedAction() {
     rfidReader.flush();
 }
 
-
 // Access Pulse
 // Doors will be in the mode when they are unlocked. They will stay in this mode for the specified time in
 // Core.h.
@@ -221,11 +217,10 @@ inline void errorAction() {
     indicator.update();
 }
 
-
 void loop() {
     static State lastState;
-    static unsigned long lastTime = 0; // Used to slow down request to the server
-    static unsigned long lastTimeStateChanged = 0; // Used to determine how long we have been in a state.
+    static unsigned long lastTime = 0;              // Used to slow down request to the server
+    static unsigned long lastTimeStateChanged = 0;  // Used to determine how long we have been in a state.
 
     if (lastState != Core::currentState) {
         log("Current state: " + String(Core::currentState));

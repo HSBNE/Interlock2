@@ -24,7 +24,8 @@ String Cache::getHash() {
 // Returns false on failure, true on success
 bool Cache::updateCacheFile() {
     // Get payload and check for success
-    String payload = httpGET(String(Core::hostAddress) + "/api/" + Core::deviceTypeStr + "/authorised/?secret=" + String(Core::hostSecret));
+    String payload = httpGET(String(Core::hostAddress) + "/api/" + Core::deviceTypeStr +
+                             "/authorised/?secret=" + String(Core::hostSecret));
     if (payload == "") {
         return false;
     }
@@ -50,7 +51,8 @@ bool Cache::readCacheContentsToMemory() {
     // Read cache file and store to buffer.
     File cacheFile = LittleFS.open("/cache.json", "r");
     if (!cacheFile) {
-        log("Failed to open cache file.");;
+        log("Failed to open cache file.");
+        ;
         cacheFile.close();
         return false;
     }
@@ -82,11 +84,11 @@ bool Cache::checkCacheForCard(long cardNumber) {
         log("Tried to check cache when the cache was not loaded.");
         return false;
     }
-    
+
     // Search cache
     for (auto card : cacheArray) {
         if (card == cardNumber) {
-            return card; // Prevents returning true when inspecting an empty cache value
+            return card;  // Prevents returning true when inspecting an empty cache value
         }
     }
 

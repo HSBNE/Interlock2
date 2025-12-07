@@ -2,7 +2,7 @@
 #include "Secrets.h"
 
 namespace Core {
-    State currentState = State::LOADING;
+State currentState = State::LOADING;
 }
 
 // Performs an HTTP GET request on the URL.
@@ -15,7 +15,7 @@ String httpGET(String url) {
     }
 
     // Do GET request
-    std::unique_ptr<BearSSL::WiFiClientSecure>SSLClient(new BearSSL::WiFiClientSecure);
+    std::unique_ptr<BearSSL::WiFiClientSecure> SSLClient(new BearSSL::WiFiClientSecure);
     SSLClient->setInsecure();
     HTTPClient httpClient;
     httpClient.begin(*SSLClient, url);

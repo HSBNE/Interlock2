@@ -13,7 +13,8 @@ void RFIDReader::flush() {
 // Returns negative values for logical errors and for reads that are too close together.
 long RFIDReader::readCard() {
     // Ignore reads that are too close together in time
-    if ((millis() - this->lastReadTime) / 1000 < Core::rfidIgnoreTime) return -1;
+    if ((millis() - this->lastReadTime) / 1000 < Core::rfidIgnoreTime)
+        return -1;
 
 #ifdef RF125PS_READER
     char tagData[8];                // Stores raw tag bytes

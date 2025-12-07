@@ -2,18 +2,17 @@
 
 #include "Indicator.h"
 
-void Indicator::begin() { // 
+void Indicator::begin() {  //
     this->led.Begin();
-    this->led.Show();    
+    this->led.Show();
 }
 
-void Indicator::update() { // TODO Using 16 LEDs triggers Exception 28 (Access to invalid address)
+void Indicator::update() {  // TODO Using 16 LEDs triggers Exception 28 (Access to invalid address)
     // Do nothing if the state has not changed. Otherwise update the last state
     if (this->lastInidcatorState == Core::currentState) {
         return;
     }
     this->lastInidcatorState = Core::currentState;
-    
 
     // Set the color of the LEDs
     // Uses RGBW color values
@@ -23,7 +22,7 @@ void Indicator::update() { // TODO Using 16 LEDs triggers Exception 28 (Access t
             // White
             color = RgbwColor(255, 255, 255, 255);
             break;
-        
+
         case State::IDLE:
             // Blue
             color = RgbwColor(0, 0, 255, 0);
@@ -60,7 +59,7 @@ void Indicator::update() { // TODO Using 16 LEDs triggers Exception 28 (Access t
             break;
     }
 
-    for(uint16_t i = 0; i < Core::numberOfLEDs; i++) {
+    for (uint16_t i = 0; i < Core::numberOfLEDs; i++) {
         led.SetPixelColor(i, color);
     }
     this->led.Show();
